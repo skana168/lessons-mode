@@ -42,7 +42,7 @@ npx skills add skana168/lessons-mode
 | **`lessons-mode`** | **智能路由总控**。自动探测项目环境与用户意图，调度下方三个原子技能。 | `/lessons-mode`、“运行错题本”、“帮我复盘” |
 | **`lessons-init`** | **安全初始化与迁移**。交互式确认入口配置（`CLAUDE.md` / `AGENTS.md`），前置注入约束，并支持旧格式无损迁移。 | `/lessons-init`、“初始化错题本” |
 | **`lessons-review`** | **代码复盘与沉淀**。扫描近期 Git 提交或当前会话 Bug，过滤噪音，提取可执行红线写入 `LESSONS.md` 并去重计数。 | `/lessons-review`、“复盘今日提交”、“记录教训” |
-| **`lessons-promote`** | **规则晋升与清理**。将 `Seen >= 3` 的高频教训提炼写入永久规范 `docs/code-standards.md`，并清理过期条目。 | `/lessons-promote`、“晋升编码规范”、“整理错题本” |
+| **`lessons-promote`** | **规则晋升与清理**。提出晋升与清理建议；经用户确认后，将获准晋升的教训写入 `docs/code-standards.md`。 | `/lessons-promote`、“晋升编码规范”、“整理错题本” |
 
 ## 日常工作流
 
@@ -51,6 +51,6 @@ npx skills add skana168/lessons-mode
    AI 会询问你希望采用 `CLAUDE.md`、`AGENTS.md` 还是组合引用模式，并安全地前置写入规则。
 2. **日常踩坑沉淀 / 每日复盘**：
    每次解决棘手 Bug 或每日开发结束时，发送：`运行 lessons-mode 复盘最近的代码提交`。
-   AI 会自动检查**返工（Rework）**、**越界修改（Scope Creep）**与**验证缺失（Weak Verification）**，更新 `LESSONS.md` 中的 `Seen` 计数。
+   AI 会自动检查**返工（Rework）**、**越界修改（Scope Creep）**与**验证缺失（Weak Verification）**，按证据去重，并用不同的已核实发生日期更新 `LESSONS.md` 的 `Seen` 计数；同一天最多计一次。
 3. **规则晋升（`Seen >= 3`）**：
-   当某条教训在不同日期累计出现达到 3 次时，`lessons-review` 会在复盘结束时自动将其晋升进永久编码规范 `docs/code-standards.md`，保持 `LESSONS.md` 精简高效。
+   复盘让某条教训从不足 3 天达到至少 3 个已核实的不同日期时，自动提出晋升建议。只有你确认后，才写入 `docs/code-standards.md`；写入成功后才从 `LESSONS.md` 移除。

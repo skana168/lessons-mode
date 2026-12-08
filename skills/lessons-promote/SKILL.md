@@ -1,12 +1,11 @@
 ---
 name: lessons-promote
-description: 将 LESSONS.md 中反复出现（Seen >= 3）的教训晋升合并至 docs/code-standards.md，并清理过期条目。当用户要求晋升成熟教训、合并规则或清理过期条目时使用。
+description: 提出在至少三个不同日期出现的教训作为晋升候选，经用户确认后写入 docs/code-standards.md；也可提出过期条目清理建议。
 ---
 
 # 规则晋升与错题本清理
 
-1. 扫描 LESSONS.md 中所有 Seen >= 3 的条目。
-2. 🔴 展示待晋升条目的 Rule、Seen、Evidence 和拟合并位置，等待用户确认；未确认不修改文件。
-3. 确认后合并：规范中已有同义规则则并入该条并保留全部证据，否则写入「通用工程规范」；随后从 LESSONS.md 删除。
-4. 若 docs/code-standards.md 不存在，按 lessons-init 的 templates.md 第 4 节创建（# Project Code Standards / ## 通用工程规范）。
-5. 检查 Seen == 1 且超过 30 天未触发的条目，列出候选并询问用户是否清理；未确认则保留。
+1. 读取 LESSONS.md。复盘触发时只检查本次传入的候选；用户主动要求晋升时检查全部条目。按 `YYYY-MM-DD | 来源 ID | 简述` 核实证据，去掉重复来源和已知重复事件，再数不同的已核实日期。至少 3 天才合格；不能仅凭旧 Seen 值或无法核实的证据晋升。
+2. 🔴 展示待晋升条目的 Rule、核实后的 Seen、Evidence 和拟合并位置，等待用户明确确认。复盘调用或发起晋升的请求不等于确认；未确认不修改任何文件。
+3. 只合并用户确认的条目。若 docs/code-standards.md 不存在，此时才按 lessons-init 的 references/templates.md 第 4 节创建。已有同义规则则并入该条并保留证据，否则写入「通用工程规范」。确认写入成功后，才从 LESSONS.md 移除对应条目。
+4. 仅在用户要求清理时，另行列出只出现过 1 次且超过 30 天未触发的条目并询问是否清理。旧证据不完整、无法确认仅出现 1 次或最后发生日期时，保留原条目；晋升确认不等于清理确认。
