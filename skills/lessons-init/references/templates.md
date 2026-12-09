@@ -13,7 +13,7 @@
 ## 3. LESSONS.md 初始模板
 
     # Lessons Learned
-    > 晋升规则：当某条教训的 Seen 达到 3 时，合并进 docs/code-standards.md 并从本文件移除。
+    > 晋升规则：Seen 统计去重后可核实的不同发生日期。达到 3 天时提出晋升；经用户确认并成功写入 docs/code-standards.md 后，才从本文件移除。
 
     ## 活跃教训列表
 
